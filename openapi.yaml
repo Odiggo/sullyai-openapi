@@ -38,11 +38,10 @@ info:
     
     ### Language Support
     
-    The API supports multiple languages, including:
-    - English (en, en-US) with medical-optimized transcription
-    - Spanish (es), German (de), French (fr), Hindi (hi), Italian (it), Japanese (ja), Dutch (nl), Portuguese (pt), and Russian (ru)
-    - Additional support for languages including Chinese, Korean, and others
-    
+    The multipart `language` field accepts a code from `V2LanguageCode` and defaults to `en`.
+    It includes language-specific locales and mixed-language packs. For example, use
+    `ar` for Arabic and `ar_en` for speech that switches between Arabic and English.
+
     ### Processing
     
     V2 Transcriptions are processed asynchronously:
@@ -2278,8 +2277,135 @@ components:
         - tr
         - uk
         - vi
+        - en-CA
+        - en-IE
+        - xh
+        - ab
+        - ady
+        - af
+        - af-ZA
+        - ak
+        - am
+        - ar
+        - ar-AE
+        - ar-DZ
+        - ar-EG
+        - ar-IQ
+        - ar-IR
+        - ar-JO
+        - ar-KW
+        - ar-LB
+        - ar-MA
+        - ar-PS
+        - ar-QA
+        - ar-SA
+        - ar-SD
+        - ar-SY
+        - ar-TD
+        - ar-TN
+        - as
+        - as-IN
+        - az
+        - be
+        - bn
+        - brx
+        - bs
+        - ckb
+        - cs-CZ
+        - cy
+        - dav
+        - de-AT
+        - de-DE
+        - dv
+        - eu
+        - fa
+        - gl
+        - gu
+        - gu-IN
+        - ha
+        - he
+        - hr
+        - hy
+        - is
+        - is-IS
+        - ka
+        - ka-GE
+        - kab
+        - kbd
+        - kk
+        - kk-KZ
+        - kln
+        - kmr
+        - kn
+        - kok
+        - ks
+        - ky
+        - lg
+        - luo
+        - mhr
+        - mk
+        - ml
+        - mn
+        - mr
+        - ne
+        - pa
+        - pa-IN
+        - ps
+        - ps-AF
+        - rw
+        - sd
+        - si
+        - sl
+        - sq
+        - sr
+        - sw
+        - ta
+        - te
+        - tl
+        - tn
+        - tr-TR
+        - ug
+        - ur
+        - uz
+        - uz-UZ
+        - ve
+        - yo
+        - zu
+        - fy
+        - nr
+        - or
+        - sat
+        - multi
+        - ar_en
+        - ba
+        - cmn
+        - cmn_en
+        - cmn_en_ms_ta
+        - en_ms
+        - en_ta
+        - eo
+        - ga
+        - ia
+        - mt
+        - yue
+        - ar-en
+        - ms_en
+        - zh_en
+        - ta_en
+        - es_en
+        - en_es
+        - es-bilingual-en
+        - en_multi
+        - en-multi
+        - tl_en
       default: en
-      description: Language code for the audio content. Different models are used based on language
+      description: |
+        Language, locale or recognition mode requested for the audio. Use `ar` for Arabic
+        and `ar_en` (alias `ar-en`) for mixed Arabic and English. The Arabic–English pack
+        uses the medical domain on hosted Speechmatics; plain Arabic omits the domain.
+        Deepgram's `multi` requests multilingual recognition without specifying a pair.
+        If no enabled provider supports the requested combination (for example, `ar_en`
+        with `dictation=true`), the API returns HTTP 400 before billing or provider upload.
       example: en
 
     V2AudioEncoding:
@@ -2454,8 +2580,7 @@ components:
           additionalProperties:
             type: string
           example:
-            language: "Invalid language code. Must be one of: en, es, de, fr, hi, it, ja, nl, pt, ru, ..."
-            encoding: "Invalid encoding format"
+            language: This language is unavailable for this account or the requested transcription options.
       required:
         - error
 
@@ -3846,14 +3971,11 @@ components:
             $ref: '#/components/schemas/V2ValidationError'
           examples:
             language_validation:
-              summary: Invalid language code
+              summary: Language unavailable for this account or the requested options
               value:
                 error: Invalid request data
                 details:
-                  language: 'Invalid language code. Must be one of: en, es, de, fr, hi, it, ja, nl, pt,
-                    ru, bg, ca, zh, zh-CN, zh-Hans, zh-TW, zh-Hant, zh-HK, cs, da, da-DK, en-AU, en-GB,
-                    en-NZ, en-IN, et, fi, nl-BE, fr-CA, de-CH, el, hu, id, ko, ko-KR, lv, lt, ms, no, pl,
-                    pt-BR, pt-PT, ro, sk, es-419, sv, sv-SE, th, th-TH, tr, uk, vi'
+                  language: This language is unavailable for this account or the requested transcription options.
     V2PayloadTooLarge:
       description: File too large
       content:
